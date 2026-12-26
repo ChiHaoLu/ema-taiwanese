@@ -1,0 +1,55 @@
+# 每句兩行：第一行華語歌詞，第二行台羅。改完執行 python3 build.py
+# 可點的詞：{顯示文字|台羅} 或 {顯示文字|台羅|iTaigi 查詢詞}
+
+[Verse]
+已連續好幾個夜
+sio-liân-suah kuí-nā ê mî
+在夢中{晃來晃去|hàinn-lâi hàinn-khì}
+tī-bāng-tiong hàinn-lâi hàinn-khì
+等{日鬚|jit-tshiu} 都垂進
+tán jit-tshiu lóng sē-jip
+算不清我 幾個無眠
+sǹg-bē-tshing kuí ê bô-bîn
+
+你看什麼都著迷
+lí khuànn siánn-mih lóng sannh-sim
+如跟人 落筆簽字
+nā-kah-lâng lo̍h-pit tshiam-jī
+怎確定 年久月深
+tsuánn-khak-tīng nî-kú-gue̍h-tshim
+你是否理解 我的(掛)心
+lí-kám-tsai guá-ê (khuà)sim
+
+[Chorus]
+我{想方設法|siūnn-khang-siūnn-phāng} 有一{塊|tè}{結緣|kiat-iân}的{板|pang}
+guá siūnn-khang-siūnn-phāng, ū tsi̍t-tè kiat-iân ê pang↘️
+{聞|phīnn}起來有你的{香|phang}
+phīnn-khí-lâi ū-lí ê phang
+我要{向|kā|與}誰 {懇求|koo-tsiânn} {遙遠|iâu-uán} {盼望|ǹg-bāng}
+guá beh kā-siánn, koo-tsiânn, iâu-uán, ǹg-bāng
+一個 {美麗|bí-lē}的人
+tsi̍t-ê, bí-lē ê lâng
+
+我{墜入|tuī-lo̍h|墜}{情網|tsîng-bāng} {做|bîn|做夢}著{不可能|bô-khó-lîng}的夢
+guá tuī-lo̍h tsîng-bāng, bîn tio̍h bô-khó-lîng ê bāng
+{換|uānn}我{在|tiàm}心裡一天
+uānn guá tiàm sim-lāi tsi̍t-kang
+我要幾個字 {能夠|ê-tàng} {實現|si̍t-hiān} {願望|guān-bāng}
+guá beh kuí-jī, ê-tàng, si̍t-hiān, guān-bāng
+一個 {陌生|tshenn-hūn}的人
+tsi̍t-ê, tshenn-hūn ê lâng
+
+[Guitar Rock Solo & Bridge]
+若是我 {不再|mài-koh|別再}那麼{躊躇|tiû-tî}
+nā-sī guá, mài-koh hiah-nī tiû-tî
+{也許|huān-sè}是我在你的{身邊|sin-pinn}
+huān-sè si guá tī-lí sin-pinn
+你是 {陌生|tshenn-hūn}的{星|tshinn}
+lí-sī, tshenn-hūn ê tshinn↘️↗️
+
+在我(的) {防線|hông-suànn}敲出{一朵|tsi̍t-luí}{裂痕|pit-sûn}
+tī guá ê, hông-suànn khà-tshut tsi̍t-luí pit-sûn
+拿走我的心、腦、身體
+khe̍h-tsáu guá ê sim, náu, sing-thé
+(和)靈魂 墜入月光
+kah lîng-hûn, tuī-lo̍h gue̍h-hûn

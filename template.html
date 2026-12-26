@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>台語歌詞怎麼唸</title>
+<meta name="claude:search" content="台語歌詞發音練習頁。華語歌詞下方附台羅拼音，點有底線的詞聽單詞發音，按每句前的播放鈕聽整句，可放慢或重複。白底黑字的簡約版面。Taiwanese Hokkien lyric pronunciation guide with tap-to-play audio.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/*FONT*/
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111214);--ink:light-dark(#16171a,#f1f1ef);--dim:light-dark(#62656d,#a0a3ab);--rule:light-dark(#e4e5e8,#2b2d32);--hit:light-dark(#2439c9,#a3b1ff);--wash:light-dark(#eceffe,#22284a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tailo,system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:680px;margin:auto;padding:56px 20px 150px}
+h1{font-size:34px;line-height:1.15;font-weight:600;margin:0 0 10px}
+.how{color:var(--dim);margin:0}
+section{margin-top:52px}
+.head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);margin-bottom:14px}
+h2{font-size:15px;font-weight:500;color:var(--dim);margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--hit);outline-offset:2px;border-radius:4px}
+.all{min-height:44px;font-size:15px;color:var(--hit)}
+.stanza+.stanza{margin-top:30px}
+.line{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;margin-left:-12px;padding:7px 12px 9px 0;border-radius:10px}
+.line.on{background:var(--wash)}
+.play{width:44px;height:44px;display:grid;place-items:center;color:var(--dim)}
+.play:hover,.on .play{color:var(--hit)}
+.play svg{width:16px;height:16px;fill:currentColor}
+.zh{font-size:23px;line-height:1.75;white-space:pre-wrap}
+.zh button{border-bottom:2px solid var(--hit);line-height:1.4;padding:3px 0 1px;margin:0 2px}
+.zh button:hover,.zh button.on{background:var(--hit);color:var(--bg);border-radius:4px 4px 0 0}
+.tl{color:var(--dim);font-size:16px;overflow-wrap:break-word}
+.on .tl{color:var(--ink)}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--rule);color:var(--dim);font-size:14px}
+footer a,#now a{color:var(--hit)}
+#bar{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom,0)}
+#bar>div{max-width:680px;margin:auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+#now{line-height:1.4}#now b{display:block;font-weight:600;font-size:18px}
+#now small{font-size:14px;color:var(--dim)}
+.set{display:flex;gap:8px;flex:none}
+.set button{min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:22px;font-size:15px}
+.set [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<h1>台語歌詞怎麼唸</h1>
+<p class="how">點有底線的詞聽單詞，按 ▶ 聽整句。</p>
+<div id="song"></div>
+<footer>單詞真人錄音取自<a href="https://sutian.moe.edu.tw/">教育部《臺灣台語常用詞辭典》</a>（<a href="https://creativecommons.org/licenses/by-nd/3.0/tw/">CC BY-ND 3.0 TW</a>）；整句與其餘單詞由<a href="https://suisiann.ithuan.tw/">意傳科技</a>語音合成。</footer>
+</main>
+<div id="bar"><div>
+<div id="now" aria-live="polite"><small>還沒播放</small></div>
+<div class="set"><button id="slow" aria-pressed="false">慢速</button><button id="loop" aria-pressed="false">重複</button></div>
+</div></div>
+<script>
+{
+const SONG=/*SONG*/null;
+const CLIPS=/*CLIPS*/null;
+const $=i=>document.getElementById(i),song=$('song'),now=$('now'),slow=$('slow'),loop=$('loop');
+const PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
+const STOP='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3z"/></svg>';
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const audio=new Audio();
+let queue=[],at=0,owner=null,timer=0;
+
+const rate=()=>{audio.preservesPitch=audio.webkitPreservesPitch=true;audio.defaultPlaybackRate=audio.playbackRate=slow.ariaPressed==='true'?.65:1};
+const clear=()=>{for(const e of document.querySelectorAll('.line.on,.zh .on'))e.classList.remove('on');
+  for(const b of document.querySelectorAll('.play'))b.innerHTML=PLAY;
+  for(const b of document.querySelectorAll('.all'))b.textContent='整段播放'};
+const stop=()=>{clearTimeout(timer);audio.pause();queue=[];owner=null;clear()};
+const show=c=>{
+  now.replaceChildren(el('b','',c.r));
+  const s=el('small','',c.src==='moe'?'真人錄音':'語音合成');
+  if(c.q){const a=el('a','','查 iTaigi');a.href='https://itaigi.tw/k/'+encodeURIComponent(c.q);a.target='_blank';a.rel='noopener';s.append(' · ',a)}
+  now.append(s)};
+const step=()=>{
+  const c=queue[at];clear();show(c);c.el.classList.add('on');
+  if(c.line)c.el.querySelector('.play').innerHTML=STOP;
+  if(owner.className==='all'){owner.textContent='停止';c.el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  audio.src='data:audio/mpeg;base64,'+CLIPS[c.id];audio.volume=c.src==='moe'?.8:1;rate();
+  audio.play().catch(e=>{if(e.name!=='AbortError'){stop();now.replaceChildren(el('small','','無法播放，請再點一次'))}})};
+audio.onended=()=>{
+  if(++at>=queue.length){if(loop.ariaPressed!=='true')return stop();at=0}
+  timer=setTimeout(step,queue.length>1||loop.ariaPressed==='true'?450:0)};
+// 再點一次整句或整段是停止；單詞再點一次是重播
+const start=(btn,list)=>{const same=owner===btn&&!btn.closest('.zh');stop();if(same)return;owner=btn;queue=list;at=0;step()};
+
+for(const s of SONG){
+  const sec=el('section'),head=el('div','head'),all=el('button','all','整段播放'),lines=[];
+  head.append(el('h2','',s.name),all);sec.append(head);
+  for(const st of s.stanzas){
+    const box=el('div','stanza');
+    for(const l of st){
+      const row=el('div','line'),p=el('button','play'),txt=el('div'),zh=el('div','zh');
+      const item={...l,line:true,el:row};lines.push(item);
+      p.innerHTML=PLAY;p.ariaLabel='播放整句：'+l.r;p.onclick=()=>start(p,[item]);
+      for(const w of l.zh){
+        if(typeof w==='string'){zh.append(w);continue}
+        const b=el('button','',w.t);b.title=w.r;b.onclick=()=>start(b,[{...w,el:b}]);zh.append(b)}
+      const tl=el('div','tl',l.r);tl.lang='nan-Latn';txt.append(zh,tl);row.append(p,txt);box.append(row)}
+    sec.append(box)}
+  all.onclick=()=>start(all,lines);song.append(sec)}
+const flip=b=>b.ariaPressed=String(b.ariaPressed!=='true');
+slow.onclick=()=>{flip(slow);rate()};loop.onclick=()=>flip(loop);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# 網站只需要 index.html
+audio/
+font/
+build.py
+lyrics.txt
+template.html
+README.md
